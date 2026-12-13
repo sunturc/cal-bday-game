@@ -6,14 +6,14 @@
 const calLines = [
     "Took you long enough! Where's my cake?",
     "Twelve-twelve! Even the date knows how to make an entrance.",
-    "Birthday rule: I get the biggest slice. No arguments.",
-    "Another year older, and my horns are still the best in Eorzea.",
+    "WAHHOOOOOOO",
+    "GOOOOOOD EVVVVVVVVVVVVEEEEEEENNNING",
     "Careful, I'm hot! ...The candles. I meant the candles.",
-    "Bring the gil, bring the gifts, bring the party!",
-    "That's not a tail wag. It's a dignified birthday swish.",
+    "Bring the gil, bring the gifts, bring the party! WAHHOo!",
+    "DAD! MOM! VIK! IT'S MY BDAY TODAY!",
     "I'm not crying. It's sand. Desert sand. Obviously.",
-    "Make a wish! Mine's already standing right here.",
-    "Hey! That tickles! ...Do it again.",
+    "Make a wish!",
+    "Dear Azeyma, i wish for...",
     "Thanks for celebrating with me. Seriously. Now dance!",
     "Is it hot out here or is it just me? It's me.",
 ];
@@ -96,7 +96,7 @@ cal.addEventListener('click', (ev) => {
 
 // ---------- EMBER CONFETTI ----------
 const confetti = document.getElementById('confetti');
-const sparkColors = ['#ff2a2a', '#ff6a1a', '#ffc93c', '#fff3e0', '#2a0608', '#c8102e'];
+const sparkColors = ['#8e2433', '#ff8a3c', '#ffc93c', '#fff3e0', '#24080d', '#b5524a'];
 
 function burst(x, y, count) {
     for (let i = 0; i < count; i++) {
