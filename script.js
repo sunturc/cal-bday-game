@@ -30,6 +30,7 @@ const secretLines = {
     VIK:      "VIK!! You came!! You brought cake, right? ...RIGHT?",
     AZEYMA:   "Dear Azeyma, thank you for another year of sunshine. And for making me this handsome.",
     CAKE:     "CAKE?! WHERE?! Nobody touch it, the first slice is MINE!",
+    DAD:      "DADDDDDDDDDDDDDDDDDDDDD!!!!",
 };
 // ================================================================
 
@@ -171,6 +172,13 @@ document.addEventListener('keydown', (ev) => {
         flash.classList.add('on');
         setTimeout(() => flash.classList.remove('on'), 2200);
         burst(c.x, c.y - 80, 40, ['☀️', '✨']);
+    } else if (word === 'DAD') {
+        // excited triple jump + party burst
+        [0, 450, 900].forEach(t => setTimeout(() => {
+            bounce();
+            const p = calCenter();
+            burst(p.x, p.y, 25, ['🎉', '🥳', '❤️']);
+        }, t));
     } else if (word === 'CAKE') {
         burst(c.x, c.y - 60, 45, ['🎂', '🍰', '🧁']);
     }
