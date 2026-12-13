@@ -48,7 +48,7 @@ function playMusic() {
     music.play().then(() => { btnPlay.textContent = "⏸️"; }).catch(() => {});
 }
 btnPlay.addEventListener('click', () => {
-    if (music.paused) { setupBeat(); playMusic(); }
+    if (music.paused) { playMusic(); }
     else { music.pause(); btnPlay.textContent = "▶️"; }
 });
 btnMute.addEventListener('click', () => {
@@ -61,7 +61,6 @@ let started = false;
 intro.addEventListener('click', () => {
     if (started) return;
     started = true;
-    setupBeat();
     playMusic();
     document.querySelector('.intro-text').textContent = "🔥🔥🔥";
     document.querySelectorAll('.flame').forEach((flame, i) => {
@@ -198,37 +197,13 @@ window.addEventListener('pointerdown', (ev) => {
 document.addEventListener('pointerleave', () => { tiltTarget = 0; });
 
 // ---------- PULSE TO THE MUSIC ----------
-let analyser = null, freq = null;
-function setupBeat() {
-    try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC || analyser) return;
-        const ctx = new AC();
-        const src = ctx.createMediaElementSource(music);
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 512;
-        analyser.smoothingTimeConstant = 0.6;
-        src.connect(analyser);
-        analyser.connect(ctx.destination);
-        freq = new Uint8Array(analyser.frequencyBinCount);
-        ctx.resume();
-        music.addEventListener('play', () => ctx.resume());
-    } catch (e) {
-        analyser = null; // no pulsing, the music still plays normally
-    }
-}
-
-let bassAvg = 0;
+// Uses beat-map.js (pre-made from the song), so the audio itself is never touched.
 function frame() {
     // music pulse
     let target = 0;
-    if (analyser && !music.paused) {
-        analyser.getByteFrequencyData(freq);
-        let sum = 0;
-        for (let i = 1; i < 8; i++) sum += freq[i];
-        const bass = sum / 7 / 255;
-        bassAvg = bassAvg ? bassAvg * 0.97 + bass * 0.03 : bass;
-        target = Math.max(0, Math.min(1, (bass - bassAvg * 0.9) * 6));
+    if (typeof beatMap !== 'undefined' && !music.paused && !music.muted) {
+        const i = Math.floor(music.currentTime * beatFps);
+        if (i < beatMap.length) target = (beatMap.charCodeAt(i) - 48) / 9;
     }
     beat = target > beat ? target : beat * 0.9;
     scene.style.setProperty('--beat', beat.toFixed(3));
