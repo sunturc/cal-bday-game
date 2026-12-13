@@ -1,277 +1,124 @@
 // ================================================================
-// 🎂 TYPE ALL FRIEND MESSAGES HERE! 🎂
-// Add as many friends as you want. Put their name in quotes,
-// followed by a colon, and their letter in quotes!
+// 🔥 CAL'S LINES 🔥
+// Tap Cal and he says one of these. Add, change or remove freely!
+// Keep each line inside quotes, with a comma at the end.
 // ================================================================
-const birthdayLetters = {
-    "Irfan Suroso": "We may less hang out anymore, but we hope the gift we prepares for you are conveying how much we care about you, cheers, Happy fucking Birthday!",
-    "mario": "kaya orang aja tir ulang taun. semoga selain bab, segala urusan yg lain bisa lancar. 🥰",
-    "Nina N Ningrum": "Selamat ulang tahun neng tir sehat selalu, selalu bahagia dalam keadaan apapun yaa, salam manis t'nina 🌸",
-"Askuzz": "Heppi besdey Tiaraaa. Semoga panjang umur dan sehat selaluu. Semoga babang Valko segera riliss! Dan Semoga semua-semua hal2 baik terjadi sepanjang tahun inii! Aku ingin towewew Valkoo 🫶✨️✨️",
-"njel": "MET ULTAH CAL, makasih udah ngajak main terus dan nemenin kehidupan per-game-an!! Semoga diberkahi umur panjang dan kondisi sehat senantiasa. Keep being everyone's friend!",
-    "Bunga dan Randy": "Selamat Ulang Tahun! Semoga selalu diberikan yang Terbaik, berhasil move-on dari mantan gebetan, dan segera didatangi calon pacar yang bucin, introvert, pintar, dan tajir itu.",
-"ULAT SABU": "Always be happy person mbatir",
-"Aya": `It's been quite a rocky road this past year and a lot of things have happened. It takes a lot of strength to move forward no matter what life throws at you but I'm grateful that you keep walking forward. There are many things are still in store for you and many more experiences that will come your way. You are strong, have made leaps through many things and still look at the best qualities in other people.
-
-I wish nothing but the best for you. May it always be sunshine after the rain, and may you always find the reason to smile no matter what happens. Never give up on the things you enjoy and the things that make your life worthwhile. Never let anything dampen you, or dim the brilliance that is you. I wish you the very best, many gifts, a bounty of happiness and so many more chances to enjoy life. You are so loved, always remember that.
-
-Happy birthday dearest, I wish you have a beautiful day today.`,
-"Andini SA": `Selamat ulang, tahuuun~
-Selamat ulang, tahuuun~
-Selamat ulang tahun, Tiara~
-Selamat ulang tahuuun~~~~~~
-
-Ciye yang nambah usiaaa~
-Nggak habis habis aku berdoa buat boddhisatva reincarnated satu ini. May all the happiness, riches and the blessing of the world be upon you because you deserve it! 
-
-Keep being the kind person you are, and please know that a lot of people love you!! Live long, live happily, live successfully and spread the kindness like its pandemic!! 
-
-Sincerely temen onlenmu, Ndeneee`,
-  "ENFJ Slay 💅🏻": `SELAMAT ULANG TAHUN BABU WANYANYAN!! 🌻
-CEPET KAYAAAAAAAA 🫵🏻
-KERJA DI SQUARE ENIX 🫵🏻
-TAHUN DEPAN DAPET JODOHNYA 🫵🏻
-PANJANG OEMOER, SEHAT TEROOOSS, RAJIN OLAHRAGA, BAHAGYAAAAAAA 🫵🏻
-JAYAAA JAYAAA JAYAAAA 🎉🎉🎉🎉`,
-};
-// ================================================================
-
-
-// ================================================================
-// 🎵 MINI MUSIC PLAYER & PLAYLIST MANAGER 🎵
-// Add as many songs as you want to this list!
-// ================================================================
-const playlist = [
-    { title: "🎵 Cinder Reaper", file: "track1.mp3" },
-    { title: "🎵 Ahmar", file: "track2.mp3" },
-    { title: "🎵 13rd Solstice", file: "track3.mp3" },
-    { title: "🎵 Red Slaughterhouse", file: "track4.mp3" },
- { title: "🎵 Kaloon al-Deen", file: "track5.mp3" }
+const calLines = [
+    "Took you long enough! Where's my cake?",
+    "Twelve-twelve! Even the date knows how to make an entrance.",
+    "Birthday rule: I get the biggest slice. No arguments.",
+    "Another year older, and my horns are still the best in Eorzea.",
+    "Careful, I'm hot! ...The candles. I meant the candles.",
+    "Bring the gil, bring the gifts, bring the party!",
+    "That's not a tail wag. It's a dignified birthday swish.",
+    "I'm not crying. It's sand. Desert sand. Obviously.",
+    "Make a wish! Mine's already standing right here.",
+    "Hey! That tickles! ...Do it again.",
+    "Thanks for celebrating with me. Seriously. Now dance!",
+    "Is it hot out here or is it just me? It's me.",
 ];
+// ================================================================
 
-let currentTrackIndex = 0;
-let isPlaying = false;
-let isMuted = false;
 
-const music = document.getElementById('birthdayMusic');
-const trackTitleEl = document.getElementById('track-title');
+const music   = document.getElementById('birthdayMusic');
 const btnPlay = document.getElementById('btn-play');
-const btnPrev = document.getElementById('btn-prev');
-const btnNext = document.getElementById('btn-next');
 const btnMute = document.getElementById('btn-mute');
+const intro   = document.getElementById('intro');
+const cal     = document.getElementById('cal');
+const bubble  = document.getElementById('bubble');
+const hint    = document.querySelector('.hint');
 
-// 1. Load a track by its index in the playlist
-function loadTrack(index) {
-    currentTrackIndex = index;
-    music.src = playlist[currentTrackIndex].file;
-    trackTitleEl.innerText = playlist[currentTrackIndex].title;
+// ---------- MUSIC ----------
+function playMusic() {
+    music.play().then(() => { btnPlay.textContent = "⏸️"; }).catch(() => {});
 }
+btnPlay.addEventListener('click', () => {
+    if (music.paused) { playMusic(); }
+    else { music.pause(); btnPlay.textContent = "▶️"; }
+});
+btnMute.addEventListener('click', () => {
+    music.muted = !music.muted;
+    btnMute.textContent = music.muted ? "🔇" : "🔊";
+});
 
-// 2. Play the current track
-function playTrack() {
-    music.play().then(() => {
-        isPlaying = true;
-        btnPlay.innerText = "⏸️";
-    }).catch(error => {
-        console.log("Waiting for user interaction to play audio...");
+// ---------- OPENING: LIGHT THE CANDLES ----------
+let started = false;
+intro.addEventListener('click', () => {
+    if (started) return;
+    started = true;
+    playMusic();
+    document.querySelector('.intro-text').textContent = "🔥🔥🔥";
+    document.querySelectorAll('.flame').forEach((flame, i) => {
+        setTimeout(() => flame.classList.add('on'), 250 + i * 350);
     });
+    setTimeout(() => intro.classList.add('lit'), 1100);
+    setTimeout(() => {
+        intro.classList.add('gone');
+        burst(window.innerWidth / 2, window.innerHeight * 0.35, 90);
+    }, 1900);
+});
+
+// ---------- RISING EMBERS IN THE SCENE ----------
+const embers = document.getElementById('embers');
+for (let i = 0; i < 22; i++) {
+    const e = document.createElement('div');
+    e.className = 'ember';
+    const size = 3 + Math.random() * 5;
+    e.style.width = e.style.height = size + 'px';
+    e.style.left = (Math.random() * 100) + '%';
+    e.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+    e.style.animationDuration = (5 + Math.random() * 6) + 's';
+    e.style.animationDelay = (-Math.random() * 10) + 's';
+    embers.appendChild(e);
 }
 
-// 3. Pause the current track
-function pauseTrack() {
-    music.pause();
-    isPlaying = false;
-    btnPlay.innerText = "▶️";
-}
+// ---------- TAP CAL ----------
+let lastLine = -1;
+let bubbleTimer;
+cal.addEventListener('click', (ev) => {
+    // bounce
+    cal.classList.remove('bounce');
+    void cal.offsetWidth;
+    cal.classList.add('bounce');
 
-// 4. Toggle Play/Pause Button
-btnPlay.addEventListener('click', function(e) {
-    e.stopPropagation(); // Prevents triggering document autoplay listener
-    if (isPlaying) {
-        pauseTrack();
-    } else {
-        playTrack();
+    // pick a line (never the same one twice in a row)
+    let n;
+    do { n = Math.floor(Math.random() * calLines.length); } while (n === lastLine && calLines.length > 1);
+    lastLine = n;
+    bubble.textContent = calLines[n];
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 3200);
+
+    hint.classList.add('hidden');
+    burst(ev.clientX, ev.clientY, 24);
+});
+
+// ---------- EMBER CONFETTI ----------
+const confetti = document.getElementById('confetti');
+const sparkColors = ['#ff2a2a', '#ff6a1a', '#ffc93c', '#fff3e0', '#2a0608', '#c8102e'];
+
+function burst(x, y, count) {
+    for (let i = 0; i < count; i++) {
+        const s = document.createElement('div');
+        s.className = 'spark';
+        const size = 5 + Math.random() * 8;
+        s.style.width = size + 'px';
+        s.style.height = (size * (0.5 + Math.random())) + 'px';
+        s.style.background = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+        s.style.left = x + 'px';
+        s.style.top = y + 'px';
+        confetti.appendChild(s);
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 120 + Math.random() * 320;
+        const dx = Math.cos(angle) * speed;
+        const dy = Math.sin(angle) * speed - 120;
+        const spin = Math.random() * 720 - 360;
+        const anim = s.animate([
+            { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+            { transform: `translate(${dx}px, ${dy + 260}px) rotate(${spin}deg)`, opacity: 0 }
+        ], { duration: 1200 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.4,1)' });
+        anim.onfinish = () => s.remove();
     }
-});
-
-// 5. Next Track Button
-function nextSong() {
-    currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-    loadTrack(currentTrackIndex);
-    if (isPlaying) playTrack();
-}
-btnNext.addEventListener('click', function(e) {
-    e.stopPropagation();
-    nextSong();
-});
-
-// 6. Previous Track Button
-btnPrev.addEventListener('click', function(e) {
-    e.stopPropagation();
-    currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
-    loadTrack(currentTrackIndex);
-    if (isPlaying) playTrack();
-});
-
-// 7. Mute/Unmute Button
-btnMute.addEventListener('click', function(e) {
-    e.stopPropagation();
-    isMuted = !isMuted;
-    music.muted = isMuted;
-    btnMute.innerText = isMuted ? "🔇" : "🔊";
-});
-
-// 8. Automatically play the next song when the current one ends!
-music.addEventListener('ended', function() {
-    nextSong();
-});
-
-// 9. Load the first track immediately on page load
-loadTrack(0);
-
-// 10. Autoplay Workaround: Play on first click anywhere on the page
-function firstClickAutoplay() {
-    if (!isPlaying) {
-        playTrack();
-    }
-    document.removeEventListener('click', firstClickAutoplay);
-}
-document.addEventListener('click', firstClickAutoplay);
-// ===================================================================
-// ===================================================================
-
-
-// --- 1. MAILBOX MODAL LOGIC ---
-const openMailBtn = document.getElementById('open-mail-btn');
-const closeMailBtn = document.getElementById('close-mail-btn');
-const mailModal = document.getElementById('mail-modal');
-const senderListContainer = document.getElementById('sender-list');
-const letterDisplay = document.getElementById('letter-display');
-
-// Open the Mailbox
-openMailBtn.addEventListener('click', function() {
-    mailModal.classList.add('show');
-});
-
-// Close the Mailbox when clicking 'X'
-closeMailBtn.addEventListener('click', function() {
-    mailModal.classList.remove('show');
-});
-
-// Close the Mailbox if clicking the dark background outside the card
-mailModal.addEventListener('click', function(event) {
-    if (event.target === mailModal) {
-        mailModal.classList.remove('show');
-    }
-});
-
-// Automatically generate a button for each friend name above!
-function buildMailbox() {
-    senderListContainer.innerHTML = ''; 
-    
-    for (const friendName in birthdayLetters) {
-        const btn = document.createElement('button');
-        btn.classList.add('sender-btn');
-        btn.innerText = friendName;
-        
-        btn.addEventListener('click', function() {
-            document.querySelectorAll('.sender-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            letterDisplay.innerText = birthdayLetters[friendName];
-        });
-        
-        senderListContainer.appendChild(btn);
-    }
-}
-buildMailbox();
-
-
-// --- 2. THE MASTER MENU BUILDER ---
-function setupCategory(categoryName) {
-    const categoryBtn = document.getElementById('btn-category-' + categoryName);
-    const optionsMenu = document.getElementById(categoryName + '-options');
-    
-    categoryBtn.addEventListener('click', function() {
-        optionsMenu.classList.toggle('show');
-    });
-
-    const itemLayer = document.getElementById('item-' + categoryName);
-    
-    function removeAllStyles() {
-        itemLayer.classList.remove(
-            categoryName + '-style-1', 
-            categoryName + '-style-2', 
-            categoryName + '-style-3'
-        );
-    }
-
-    document.getElementById('btn-' + categoryName + '-1').addEventListener('click', function() {
-        removeAllStyles();
-        itemLayer.style.display = 'block';
-        itemLayer.classList.add(categoryName + '-style-1');
-    });
-
-    document.getElementById('btn-' + categoryName + '-2').addEventListener('click', function() {
-        removeAllStyles();
-        itemLayer.style.display = 'block';
-        itemLayer.classList.add(categoryName + '-style-2');
-    });
-
-    document.getElementById('btn-' + categoryName + '-3').addEventListener('click', function() {
-        removeAllStyles();
-        itemLayer.style.display = 'block';
-        itemLayer.classList.add(categoryName + '-style-3');
-    });
-
-    document.getElementById('btn-' + categoryName + '-off').addEventListener('click', function() {
-        removeAllStyles();
-        itemLayer.style.display = 'none';
-    });
-}
-
-// --- START THE GAME ---
-setupCategory('hair');
-setupCategory('shirt');
-setupCategory('pants');
-setupCategory('accessories');
-setupCategory('robe');
-setupCategory('shoes');
-
-// ================================================================
-// --- 3. 3D DESERT DUNE PARALLAX EFFECT (No. 5) ---
-// ================================================================
-const desertScene = document.getElementById('scene');
-
-document.addEventListener('mousemove', function(event) {
-    // 1. Calculate mouse position relative to the center of the window (-1 to +1)
-    const x = (event.clientX / window.innerWidth - 0.5) * 2;
-    const y = (event.clientY / window.innerHeight - 0.5) * 2;
-    
-    // 2. Shift the background image slightly opposite to the mouse direction
-    // Default center is 50% 50%. We shift it by up to +/- 4%
-    const moveX = 50 + (x * 4);
-    const moveY = 50 + (y * 4);
-    
-    // 3. Apply the new background position to the scene
-    if (desertScene) {
-        desertScene.style.backgroundPosition = `${moveX}% ${moveY}%`;
-    }
-});
-
-// ================================================================
-// --- 4. INTERACTIVE HAPPY BOUNCE ON CLICK (No. 4) ---
-// ================================================================
-const characterBase = document.querySelector('.character-base');
-
-if (characterBase) {
-    // 1. When the character is clicked, add the 'bounce' animation class
-    characterBase.addEventListener('click', function() {
-        characterBase.classList.add('bounce');
-    });
-
-    // 2. When the jump animation finishes (0.5s later), remove the class 
-    //    so he can be clicked and bounce again anytime!
-    characterBase.addEventListener('animationend', function() {
-        characterBase.classList.remove('bounce');
-    });
 }
